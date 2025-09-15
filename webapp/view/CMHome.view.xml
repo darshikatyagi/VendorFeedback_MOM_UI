@@ -1,0 +1,230 @@
+<mvc:View controllerName="com.kpo.momui.kpovendorfeedbackmomui.controller.CMHome"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:semantic="sap.f.semantic"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:upload="sap.m.upload"
+    xmlns:u="sap.ui.unified"
+    displayBlock="true"
+>
+ <Page
+        title="{i18n>title}"
+    >
+        <content>
+            <uxap:ObjectPageLayout
+                upperCaseAnchorBar="false"
+                showAnchorBar="true"
+                enableLazyLoading="true"
+            >
+                <uxap:sections>
+                    <uxap:ObjectPageSection >
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection
+                             
+                                title="Minutes of Meeting details "
+                                titleUppercase="false"
+                                
+                            >
+                                <uxap:blocks>
+
+
+                                 <Table
+                                        id="Table1"
+                                        items="{mMainModel>/Approvers}"
+                                        mode="MultiSelect"
+                                        
+                                    >
+                                        <columns>
+                                            <Column id="_IDGenColn1">
+                                                <Text
+                                                    id="_IDGenTt2"
+                                                    text="Approvers"
+                                                />
+                                            </Column>
+                                            <!-- <Column id="_IDGenCol2">
+                                                <Text
+                                                    id="_IDGenTt3"
+                                                    text=""
+                                                />
+                                            </Column>
+                                         -->
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem id="_IDGenColu1">
+                                                <cells>
+                                                    <Text
+                                                        id="_IDGenT6"
+                                                        text="{mMainModel>Approvers}"
+                                                    />
+
+                                                  
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                    
+                                  
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+
+                                              <uxap:ObjectPageSubSection
+                             
+                                title="Minutes of Meeting details "
+                                titleUppercase="false"
+                            >
+                                <uxap:blocks>
+
+ <f:SimpleForm
+                                        id="supplierdForm1"
+                                        layout="ResponsiveGridLayout"
+                                        labelSpanXL="3"
+                                        labelSpanL="3"
+                                        labelSpanM="3"
+                                        labelSpanS="12"
+                                        adjustLabelSpan="false"
+                                        emptySpanXL="3"
+                                        emptySpanL="3"
+                                        emptySpanM="3"
+                                        emptySpanS="12"
+                                    >
+                                        <Label
+                                            id="_IDGensdLabel1"
+                                            text="Select Meeting Date and time: "
+                                            class="sapUiTinyMarginTop"
+                                        />
+                                                           <DatePicker
+                                            id="idContradctDatePicker"
+                                        />
+                                        <Label
+                                            id="_IDsGe"
+                                            text="Plan Meeting"
+                                            class="sapUiTinyMarginTop"
+                                        />
+                                        <Button text="Upload MoM"/>
+                                        <!-- <Input
+                                            id="idContractorNumberInpudt"
+                                            value=""
+                                        /> -->
+                                        
+                                        <!-- <Label
+                                            id="_IDGenLal2"
+                                            text="{i18n>EVALUATIONSTART}"
+                                            class="sapUiTinyMarginTop"
+                                        />
+                                        <DatePicker
+                                            id="idContractDurationInput"
+                                            value=""
+                                        />
+                                        <Label
+                                            id="_IDGenLal332"
+                                            text="{i18n>EVALUATIONEND}"
+                                            class="sapUiTinyMarginTop"
+                                        />
+                                        <DatePicker
+                                            id="idContractDurationInput22"
+                                            value=""
+                                        />
+
+                                        <Label
+                                            id="_IDGenLabel"
+                                            text="{i18n>DATEOFEVALUATION}"
+                                            class="sapUiTinyMarginTop"
+                                        />
+                                        <DatePicker
+                                            id="idContractDurationInput1"
+                                            value=""
+                                        /> -->
+                                        <!-- <Input
+                                            id="idContractOwnerInput"
+                                            value=""
+                                        /> -->
+                                        <!-- <Label
+                                            id="_IDGeel2"
+                                            text="{i18n>DateofReport}"
+                                            class="sapUiTinyMarginTop"
+                                        />
+                                        <DatePicker
+                                            id="idDateOfReportInput"
+                                            value=""
+                                        />
+                                        <Label
+                                            id="_IDGenLabel2"
+                                            text="{i18n>ContractCloseOut}"
+                                            class="sapUiTinyMarginTop"
+                                        />
+                                        <Select
+                                            id="_IDGenSelect1"
+                                            forceSelection="false"
+                                        >
+                                            <core:Item
+                                                id="_IDGenItem1"
+                                                key="Yes"
+                                                text="Yes"
+                                            />
+                                            <core:Item
+                                                id="_IDGenItem2"
+                                                key="No"
+                                                text="No"
+                                            />
+                                        </Select>
+                                         <Label
+                                            id="_IDGenLab"
+                                            text="HSE"
+                                            required="true"
+                                            class="sapUiTinyMarginTop"
+                                        />
+                                        <RadioButtonGroup
+                                            id="hseRadioGroup"
+                                            columns="2"
+                                            selectedIndex="1"
+                                        >
+                                            <buttons>
+                                                <RadioButton
+                                                    id="yesRadioButton"
+                                                    text="Yes"
+                                                />
+                                                <RadioButton
+                                                    id="noRadioButton"
+                                                    text="No"
+                                                />
+                                            </buttons>
+                                        </RadioButtonGroup> -->
+                                    </f:SimpleForm>
+                                    
+                                  
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+
+                        </uxap:subSections>
+                    </uxap:ObjectPageSection>
+                </uxap:sections>
+            </uxap:ObjectPageLayout>
+        </content>
+        <footer>
+            <Bar id="badr">
+                <contentLeft>
+                    <!-- <Button
+                        icon="sap-icon://sys-help"
+                        press="onHseHelpPress"
+                    /> -->
+                </contentLeft>
+                <contentRight>
+                    <Button
+                        id="_IDGenBsutton5"
+                        text="Submit"
+                        press="onSubmit"
+                        type="Emphasized"
+                    />
+                    <Button
+                        id="_IDGenButtson6"
+                        text="Cancel"
+                        type="Reject"
+                        press="onCancel"
+                    />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>
