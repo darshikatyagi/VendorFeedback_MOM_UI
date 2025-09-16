@@ -43,13 +43,7 @@
                                                     text="Approvers"
                                                 />
                                             </Column>
-                                            <!-- <Column id="_IDGenCol2">
-                                                <Text
-                                                    id="_IDGenTt3"
-                                                    text=""
-                                                />
-                                            </Column>
-                                         -->
+                                           
                                         </columns>
                                         <items>
                                             <ColumnListItem id="_IDGenColu1">
@@ -103,94 +97,7 @@
                                             class="sapUiTinyMarginTop"
                                         />
                                         <Button text="Upload MoM"/>
-                                        <!-- <Input
-                                            id="idContractorNumberInpudt"
-                                            value=""
-                                        /> -->
-                                        
-                                        <!-- <Label
-                                            id="_IDGenLal2"
-                                            text="{i18n>EVALUATIONSTART}"
-                                            class="sapUiTinyMarginTop"
-                                        />
-                                        <DatePicker
-                                            id="idContractDurationInput"
-                                            value=""
-                                        />
-                                        <Label
-                                            id="_IDGenLal332"
-                                            text="{i18n>EVALUATIONEND}"
-                                            class="sapUiTinyMarginTop"
-                                        />
-                                        <DatePicker
-                                            id="idContractDurationInput22"
-                                            value=""
-                                        />
-
-                                        <Label
-                                            id="_IDGenLabel"
-                                            text="{i18n>DATEOFEVALUATION}"
-                                            class="sapUiTinyMarginTop"
-                                        />
-                                        <DatePicker
-                                            id="idContractDurationInput1"
-                                            value=""
-                                        /> -->
-                                        <!-- <Input
-                                            id="idContractOwnerInput"
-                                            value=""
-                                        /> -->
-                                        <!-- <Label
-                                            id="_IDGeel2"
-                                            text="{i18n>DateofReport}"
-                                            class="sapUiTinyMarginTop"
-                                        />
-                                        <DatePicker
-                                            id="idDateOfReportInput"
-                                            value=""
-                                        />
-                                        <Label
-                                            id="_IDGenLabel2"
-                                            text="{i18n>ContractCloseOut}"
-                                            class="sapUiTinyMarginTop"
-                                        />
-                                        <Select
-                                            id="_IDGenSelect1"
-                                            forceSelection="false"
-                                        >
-                                            <core:Item
-                                                id="_IDGenItem1"
-                                                key="Yes"
-                                                text="Yes"
-                                            />
-                                            <core:Item
-                                                id="_IDGenItem2"
-                                                key="No"
-                                                text="No"
-                                            />
-                                        </Select>
-                                         <Label
-                                            id="_IDGenLab"
-                                            text="HSE"
-                                            required="true"
-                                            class="sapUiTinyMarginTop"
-                                        />
-                                        <RadioButtonGroup
-                                            id="hseRadioGroup"
-                                            columns="2"
-                                            selectedIndex="1"
-                                        >
-                                            <buttons>
-                                                <RadioButton
-                                                    id="yesRadioButton"
-                                                    text="Yes"
-                                                />
-                                                <RadioButton
-                                                    id="noRadioButton"
-                                                    text="No"
-                                                />
-                                            </buttons>
-                                        </RadioButtonGroup> -->
+                                       
                                     </f:SimpleForm>
                                     
                                   
@@ -205,10 +112,7 @@
         <footer>
             <Bar id="badr">
                 <contentLeft>
-                    <!-- <Button
-                        icon="sap-icon://sys-help"
-                        press="onHseHelpPress"
-                    /> -->
+                   
                 </contentLeft>
                 <contentRight>
                     <Button

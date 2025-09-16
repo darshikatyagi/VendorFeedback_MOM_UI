@@ -14,8 +14,19 @@
       "id": "@sap/generator-fiori:basic",
       "version": "1.18.6",
       "toolsId": "aa5490c7-4553-45ff-b37b-8ec87124c908"
-    }
-  },
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/v2/SM_VendorFeedbackContract_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+  }
+},
   "sap.ui": {
     "technology": "UI5",
     "icons": {
@@ -50,6 +61,13 @@
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
           "bundleName": "com.kpo.momui.kpovendorfeedbackmomui.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "useBatch": true
         }
       },
       "mMainModel":{
