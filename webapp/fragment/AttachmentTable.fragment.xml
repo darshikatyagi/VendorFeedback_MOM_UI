@@ -1,0 +1,95 @@
+<c:FragmentDefinition
+    xmlns:c="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:Plugins="sap.m.plugins"
+    xmlns:upload="sap.m.upload"
+    xmlns:u="sap.ui.unified"
+>
+    <Dialog
+        id="attachmentDialog"
+        title="Attachments"
+        resizable="true"
+        draggable="true"
+    >
+        <content>
+            <Table
+                id="UploadTable"
+                sticky="ColumnHeaders,HeaderToolbar"
+                width="auto"
+                mode="None"
+                fixedLayout="false"
+                inset="false"
+                autoPopinMode="true"
+                hiddenInPopin="None"
+                items="{
+      path: 'appModel>/Attachments'
+    }"
+            >
+                <headerToolbar>
+                    <Toolbar>
+                        <ToolbarSpacer />
+                        <u:FileUploader
+                            id="idAttachmentFileUploader"
+                            change="onAttachmentUpload"
+                            icon="sap-icon://upload"
+                            buttonOnly="true"
+                            visible="true"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column>
+                        <header>
+                            <Label text="{i18n>labelFileName}" />
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                            <Label text="{i18n>labelFileType}" />
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                            <Label text="{i18n>labelDownload}" />
+                        </header>
+                    </Column>
+                    <Column>
+                        <header>
+                            <Label text="{i18n>labelDelete}" />
+                        </header>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Link
+                                text="{appModel>fileName}"
+                                press="onDownloadSelectedFiles"
+                            />
+                            <Text text="{appModel>fileType}" />
+                            <Button
+                                icon="sap-icon://download"
+                                press="onDownloadSelectedFiles"
+                                enabled="{= ${appModel>/Mode} === 'Edit' }"
+                            />
+                            <Button
+                                icon="sap-icon://delete"
+                                press="onDeleteSelectedFiles"
+                                enabled="{= ${appModel>/Mode} === 'Edit' }"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <endButton>
+            <Button
+                text="Close"
+                press="onCloseAttachmentDialog"
+            />
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition>

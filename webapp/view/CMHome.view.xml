@@ -1,4 +1,5 @@
-<mvc:View controllerName="com.kpo.momui.kpovendorfeedbackmomui.controller.CMHome"
+<mvc:View
+    controllerName="com.kpo.momui.kpovendorfeedbackmomui.controller.CMHome"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:uxap="sap.uxap"
@@ -9,9 +10,7 @@
     xmlns:u="sap.ui.unified"
     displayBlock="true"
 >
- <Page
-        title="{i18n>title}"
-    >
+    <Page title="{i18n>title}">
         <content>
             <uxap:ObjectPageLayout
                 upperCaseAnchorBar="false"
@@ -19,22 +18,17 @@
                 enableLazyLoading="true"
             >
                 <uxap:sections>
-                    <uxap:ObjectPageSection >
+                    <uxap:ObjectPageSection>
                         <uxap:subSections>
                             <uxap:ObjectPageSubSection
-                             
                                 title="Minutes of Meeting details "
                                 titleUppercase="false"
-                                
                             >
                                 <uxap:blocks>
-
-
-                                 <Table
+                                    <Table
                                         id="Table1"
-                                        items="{mMainModel>/Approvers}"
+                                        items="{appModel>/Approvers}"
                                         mode="MultiSelect"
-                                        
                                     >
                                         <columns>
                                             <Column id="_IDGenColn1">
@@ -43,34 +37,27 @@
                                                     text="Approvers"
                                                 />
                                             </Column>
-                                           
                                         </columns>
                                         <items>
                                             <ColumnListItem id="_IDGenColu1">
                                                 <cells>
                                                     <Text
                                                         id="_IDGenT6"
-                                                        text="{mMainModel>Approvers}"
+                                                        text="{appModel>Approvers}"
                                                     />
-
-                                                  
                                                 </cells>
                                             </ColumnListItem>
                                         </items>
                                     </Table>
-                                    
-                                  
                                 </uxap:blocks>
                             </uxap:ObjectPageSubSection>
 
-                                              <uxap:ObjectPageSubSection
-                             
+                            <uxap:ObjectPageSubSection
                                 title="Minutes of Meeting details "
                                 titleUppercase="false"
                             >
                                 <uxap:blocks>
-
- <f:SimpleForm
+                                    <f:SimpleForm
                                         id="supplierdForm1"
                                         layout="ResponsiveGridLayout"
                                         labelSpanXL="3"
@@ -88,7 +75,7 @@
                                             text="Select Meeting Date and time: "
                                             class="sapUiTinyMarginTop"
                                         />
-                                                           <DatePicker
+                                        <DatePicker
                                             id="idContradctDatePicker"
                                         />
                                         <Label
@@ -96,14 +83,13 @@
                                             text="Plan Meeting"
                                             class="sapUiTinyMarginTop"
                                         />
-                                        <Button text="Upload MoM"/>
-                                       
+                                        <Button
+                                            text="Upload MoM"
+                                            press="onUploadMom"
+                                        />
                                     </f:SimpleForm>
-                                    
-                                  
                                 </uxap:blocks>
                             </uxap:ObjectPageSubSection>
-
                         </uxap:subSections>
                     </uxap:ObjectPageSection>
                 </uxap:sections>
@@ -111,9 +97,7 @@
         </content>
         <footer>
             <Bar id="badr">
-                <contentLeft>
-                   
-                </contentLeft>
+                <contentLeft />
                 <contentRight>
                     <Button
                         id="_IDGenBsutton5"
