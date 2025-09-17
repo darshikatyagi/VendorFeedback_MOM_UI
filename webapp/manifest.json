@@ -97,7 +97,7 @@
       "routes": [
         {
           "name": "RouteMoMHome",
-          "pattern": ":Home::?query:",
+         "pattern": ":Home:/:vcfNumber:",
           "target": [
             "TargetMoMHome"
           ]
