@@ -18,10 +18,157 @@
                 enableLazyLoading="true"
             >
                 <uxap:sections>
+                    <!-- Header Section -->
                     <uxap:ObjectPageSection>
                         <uxap:subSections>
                             <uxap:ObjectPageSubSection
-                                title="Minutes of Meeting details "
+                                title="Header Details"
+                                titleUppercase="false"
+                            >
+                                <uxap:blocks>
+                                    <f:Form
+                                        id="idsowHeaderform"
+                                        editable="true"
+                                    >
+                                        <f:layout>
+                                            <f:ResponsiveGridLayout
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="4"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="0"
+                                                emptySpanL="3"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            />
+                                        </f:layout>
+                                        <f:formContainers>
+                                            <!-- First Container: first 5 fields -->
+                                            <f:FormContainer>
+                                                <f:formElements>
+                                                    <f:FormElement
+                                                        label="VCF Number"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/VCFNumber}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                    <f:FormElement
+                                                        label="Contractor Name"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/ContractDetails/contractorName}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                    <f:FormElement
+                                                        label="Contractor Number"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/ContractDetails/contractorNumber}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                    <f:FormElement
+                                                        label="Contract Number"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/ContractDetails/contractNumber}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                    <f:FormElement
+                                                        label="Initiation Reason"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/ContractDetails/InitiationReason}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                </f:formElements>
+                                            </f:FormContainer>
+
+                                            <!-- Second Container: remaining fields -->
+                                            <f:FormContainer>
+                                                <f:formElements>
+                                                    <f:FormElement
+                                                        label="Contract Name"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/ContractDetails/contractName}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                    <f:FormElement
+                                                        label="Contract Duration"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/ContractDetails/contractDuration}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                    
+                                                    
+                                                    <f:FormElement
+                                                        label="Date Of Report"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/ContractDetails/dateOfReport}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                    <f:FormElement
+                                                        label="Contract Close Out"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/ContractDetails/contractCloseOut}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                    <f:FormElement
+                                                        label="Status"
+                                                    >
+                                                        <f:fields>
+                                                            <Input
+                                                                value="{appModel>/ContractDetails/status}"
+                                                                editable="false"
+                                                            />
+                                                        </f:fields>
+                                                    </f:FormElement>
+                                                </f:formElements>
+                                            </f:FormContainer>
+                                        </f:formContainers>
+                                    </f:Form>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>
+
+                            <!-- Approvers Table Section -->
+                            <uxap:ObjectPageSubSection
+                                title="Approvers"
                                 titleUppercase="false"
                             >
                                 <uxap:blocks>
@@ -31,18 +178,14 @@
                                         mode="MultiSelect"
                                     >
                                         <columns>
-                                            <Column id="_IDGenColn1">
-                                                <Text
-                                                    id="_IDGenTt2"
-                                                    text="Approvers"
-                                                />
+                                            <Column>
+                                                <Text text="Approvers" />
                                             </Column>
                                         </columns>
                                         <items>
-                                            <ColumnListItem id="_IDGenColu1">
+                                            <ColumnListItem>
                                                 <cells>
                                                     <Text
-                                                        id="_IDGenT6"
                                                         text="{appModel>Approvers}"
                                                     />
                                                 </cells>
@@ -52,8 +195,9 @@
                                 </uxap:blocks>
                             </uxap:ObjectPageSubSection>
 
+                            <!-- Meeting Section -->
                             <uxap:ObjectPageSubSection
-                                title="Minutes of Meeting details "
+                                title="Minutes of Meeting"
                                 titleUppercase="false"
                             >
                                 <uxap:blocks>
@@ -71,15 +215,13 @@
                                         emptySpanS="12"
                                     >
                                         <Label
-                                            id="_IDGensdLabel1"
-                                            text="Select Meeting Date and time: "
+                                            text="Select Meeting Date and time:"
                                             class="sapUiTinyMarginTop"
                                         />
                                         <DatePicker
                                             id="idContradctDatePicker"
                                         />
                                         <Label
-                                            id="_IDsGe"
                                             text="Plan Meeting"
                                             class="sapUiTinyMarginTop"
                                         />
@@ -95,18 +237,18 @@
                 </uxap:sections>
             </uxap:ObjectPageLayout>
         </content>
+
+        <!-- Footer buttons -->
         <footer>
             <Bar id="badr">
                 <contentLeft />
                 <contentRight>
                     <Button
-                        id="_IDGenBsutton5"
                         text="Submit"
                         press="onSubmit"
                         type="Emphasized"
                     />
                     <Button
-                        id="_IDGenButtson6"
                         text="Cancel"
                         type="Reject"
                         press="onCancel"

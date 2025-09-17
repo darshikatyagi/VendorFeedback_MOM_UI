@@ -7,7 +7,7 @@ sap.ui.define([
 ], (Controller, Fragment, JSONModel, MessageToast, MessageBox) => {
   "use strict";
 
-  return Controller.extend("com.kpo.momui.kpovendorfeedbackmomui.controller.MoMHome", {
+  return Controller.extend("com.kpo.momui.kpovendorfeedbackmomui.controller.CMHome", {
 
     onInit() {
       this.getOwnerComponent().getRouter()
@@ -15,7 +15,10 @@ sap.ui.define([
         .attachPatternMatched(this._onRouteMatched, this);
     },
 
-    _onRouteMatched: function () {
+    _onRouteMatched: function (oEvent) {
+      debugger
+      // let vcfNumber = "12345"
+      this.sVcfNumber = oEvent.getParameter("arguments").vcfNumber;
       let oAppModel = this.getView().getModel("appModel");
 
       // Approvers init
@@ -31,7 +34,51 @@ sap.ui.define([
       ];
       oAppModel.setProperty("/Approvers", Approvers);
       oAppModel.setProperty("/Attachments", []);
+       this._loadVendorFeedbackHeader(this.sVcfNumber);
     },
+    _loadVendorFeedbackHeader: function (vcfNumber) {
+    let oODataModel = this.getView().getModel(); // default OData model
+    let oAppModel = this.getView().getModel("appModel");
+
+    // Build filter
+    let aFilters = [
+        new sap.ui.model.Filter("vcfNumber", sap.ui.model.FilterOperator.EQ, vcfNumber)
+    ];
+
+    // Read Vendor_feedback_contract_header table
+    oODataModel.read("/Vendor_feedback_contract_header", {
+        filters: aFilters,
+        success: function (oData) {
+            if (oData && oData.results && oData.results.length > 0) {
+                let header = oData.results[0];
+
+                // Map fields to appModel
+                oAppModel.setProperty("/ContractDetails", {
+                    contractorName: header.contractorName || "",
+                    contractorNumber: header.contractorNumber || "",
+                    contractNumber: header.contractNumber || "",
+                    InitiationReason: header.InitiationReason || "",
+                    contractName: header.contractName || "",
+                    contractStart: header.contractStart || "",
+                    contractEnd: header.contractEnd || "",
+                    contractOwner: header.contractOwner || "",
+                    dateOfReport: header.dateOfReport || "",
+                    contractCloseOut: header.contractCloseOut || false,
+                    status: header.status || ""
+                });
+
+                // Optional: populate VCF Number field
+                oAppModel.setProperty("/VCFNumber", header.vcfNumber);
+            } else {
+                MessageBox.warning("No Vendor Feedback Header found for VCF Number: " + vcfNumber);
+            }
+        },
+        error: function (oError) {
+            console.error("Error reading Vendor Feedback Header", oError);
+            MessageBox.error("Failed to load Vendor Feedback Header.");
+        }
+    });
+},
 
     onSubmit: function () {
       debugger;
@@ -73,6 +120,7 @@ sap.ui.define([
       // Final payload with composition
       let oPayload = {
         meetingDate: oDate,
+        parentVcf_vcfNumber: this.sVcfNumber,
         approvers: aApprovers,
         attachments: aPayloadAttachments
       };

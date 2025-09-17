@@ -25,8 +25,8 @@
           "odataVersion": "2.0"
         }
       }
-  }
-},
+    }
+  },
   "sap.ui": {
     "technology": "UI5",
     "icons": {
@@ -70,10 +70,9 @@
           "useBatch": true
         }
       },
-      "appModel":{
+      "appModel": {
         "type": "sap.ui.model.json.JSONModel",
         "preload": true
-
       }
     },
     "resources": {
@@ -98,7 +97,7 @@
       "routes": [
         {
           "name": "RouteMoMHome",
-          "pattern": ":?query:",
+          "pattern": ":Home::?query:",
           "target": [
             "TargetMoMHome"
           ]
@@ -106,8 +105,8 @@
       ],
       "targets": {
         "TargetMoMHome": {
-          "id": "CMHome",
-          "name": "CMHome"
+          "viewId": "CMHome",
+          "viewName": "CMHome"
         }
       }
     },
