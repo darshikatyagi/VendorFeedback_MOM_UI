@@ -16,42 +16,47 @@ sap.ui.define([
     },
 
     _onRouteMatched: function (oEvent) {
-      debugger
-      // let vcfNumber = "12345"
+      debugger;
       this.sVcfNumber = oEvent.getParameter("arguments").evaluationID;
       let oAppModel = this.getView().getModel("appModel");
-      // Approvers init
-      let Approvers = [
-        { "Approvers": "Contract Engineer - Ivanov Ivan Ivanovich" },
-        { "Approvers": "Expeditor  - Ivanov Ivan Ivanovich" },
-        { "Approvers": "LC - Ivanov Ivan Ivanovich" },
-        { "Approvers": "CDSR - Ivanov Ivan Ivanovich" },
-        { "Approvers": "C&P - Ivanov Ivan Ivanovich" },
-        { "Approvers": "VM - Ivanov Ivan Ivanovich" },
-        { "Approvers": "Legal - Ivanov Ivan Ivanovich" },
-        { "Approvers": "User Department - Ivanov Ivan Ivanovich " }
+
+      // Master Approvers list
+      let aMasterApprovers = [
+        { Approvers: "Contract Engineer - Ivanov Ivan Ivanovich" },
+        { Approvers: "Expeditor  - Ivanov Ivan Ivanovich" },
+        { Approvers: "LC - Ivanov Ivan Ivanovich" },
+        { Approvers: "CDSR - Ivanov Ivan Ivanovich" },
+        { Approvers: "C&P - Ivanov Ivan Ivanovich" },
+        { Approvers: "VM - Ivanov Ivan Ivanovich" },
+        { Approvers: "Legal - Ivanov Ivan Ivanovich" },
+        { Approvers: "User Department - Ivanov Ivan Ivanovich " }
       ];
-      oAppModel.setProperty("/Approvers", Approvers);
+      oAppModel.setProperty("/Approvers", aMasterApprovers);
       oAppModel.setProperty("/Attachments", []);
+      oAppModel.setProperty("/MoM", {});
+
       this._loadVendorFeedbackHeader(this.sVcfNumber);
     },
+
     _loadVendorFeedbackHeader: function (vcfNumber) {
       let oODataModel = this.getView().getModel(); // default OData model
       let oAppModel = this.getView().getModel("appModel");
 
-      // Build filter
       let aFilters = [
         new sap.ui.model.Filter("vcfNumber", sap.ui.model.FilterOperator.EQ, vcfNumber)
       ];
 
-      // Read Vendor_feedback_contract_header table
       oODataModel.read("/Vendor_feedback_contract_header", {
         filters: aFilters,
-        success: function (oData) {
-          if (oData && oData.results && oData.results.length > 0) {
+        urlParameters: {
+          "$expand": "minutesofmeeting($expand=approvers,attachments)"
+        },
+        success: (oData) => {
+          if (oData?.results?.length > 0) {
             let header = oData.results[0];
+            let mom = header.minutesofmeeting?.results?.[0] || {};
 
-            // Map fields to appModel
+            // ✅ Contract details
             oAppModel.setProperty("/ContractDetails", {
               contractorName: header.contractorName || "",
               contractorNumber: header.contractorNumber || "",
@@ -66,18 +71,54 @@ sap.ui.define([
               status: header.status || ""
             });
 
-            // Optional: populate VCF Number field
+            // ✅ VCF Number
             oAppModel.setProperty("/VCFNumber", header.vcfNumber);
+
+            // ✅ Approvers pre-selection
+            let aMasterApprovers = [
+              { Approvers: "Contract Engineer - Ivanov Ivan Ivanovich" },
+              { Approvers: "Expeditor  - Ivanov Ivan Ivanovich" },
+              { Approvers: "LC - Ivanov Ivan Ivanovich" },
+              { Approvers: "CDSR - Ivanov Ivan Ivanovich" },
+              { Approvers: "C&P - Ivanov Ivan Ivanovich" },
+              { Approvers: "VM - Ivanov Ivan Ivanovich" },
+              { Approvers: "Legal - Ivanov Ivan Ivanovich" },
+              { Approvers: "User Department - Ivanov Ivan Ivanovich " }
+            ];
+
+            let selectedNames = (mom.approvers?.results || []).map(a => a.approverName);
+
+            aMasterApprovers = aMasterApprovers.map(a => ({
+              Approvers: a.Approvers,
+              Selected: selectedNames.includes(a.Approvers)
+            }));
+
+            oAppModel.setProperty("/Approvers", aMasterApprovers);
+
+            // ✅ Meeting date
+            oAppModel.setProperty("/MoM/meetingDate", mom.meetingDate ? new Date(mom.meetingDate) : null);
+
+            // ✅ Attachments
+            let attachments = mom.attachments?.results.map(a => ({
+              ...a,
+              fileType: a.documentId.includes('pdf') ? 'PDF' : 'Other'
+            }));
+            oAppModel.setProperty("/Attachments", attachments);
+
+
+
           } else {
             MessageBox.warning("No Vendor Feedback Header found for VCF Number: " + vcfNumber);
           }
         },
-        error: function (oError) {
+        error: (oError) => {
           console.error("Error reading Vendor Feedback Header", oError);
           MessageBox.error("Failed to load Vendor Feedback Header.");
         }
       });
     },
+
+
 
     onSubmit: function () {
       let oView = this.getView();

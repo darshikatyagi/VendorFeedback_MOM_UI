@@ -25,6 +25,19 @@
           "odataVersion": "2.0"
         }
       }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ZVFMoM-Display": {
+          "semanticObject": "ZVFMoM",
+          "action": "Display",
+          "title": "{{ZVFMoM-Display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
     }
   },
   "sap.ui": {
@@ -95,7 +108,7 @@
         "viewPath": "com.kpo.momui.kpovendorfeedbackmomui.view"
       },
       "routes": [
-       {
+        {
           "name": "RouteOverviewListPage",
           "pattern": ":?query:",
           "target": [
@@ -104,14 +117,14 @@
         },
         {
           "name": "RouteMoMHome",
-         "pattern": "/detail/:evaluationID:",
+          "pattern": "/detail/:evaluationID:",
           "target": [
             "TargetMoMHome"
           ]
         }
       ],
       "targets": {
-            "TargetOverviewListPage": {
+        "TargetOverviewListPage": {
           "id": "OverviewListPage",
           "name": "ListPage"
         },
@@ -128,7 +141,7 @@
       "async": true
     }
   },
-   "sap.cloud": {
+  "sap.cloud": {
     "public": true,
     "service": "comkpomomuikpovendorfeedbackmomui"
   }

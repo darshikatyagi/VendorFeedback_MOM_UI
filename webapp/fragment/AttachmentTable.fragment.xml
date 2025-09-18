@@ -22,9 +22,7 @@
                 inset="false"
                 autoPopinMode="true"
                 hiddenInPopin="None"
-                items="{
-      path: 'appModel>/Attachments'
-    }"
+                items="{appModel>/Attachments}"
             >
                 <headerToolbar>
                     <Toolbar>
@@ -66,19 +64,19 @@
                     <ColumnListItem>
                         <cells>
                             <Link
-                                text="{appModel>fileName}"
+                                text="{appModel>documentName}"
                                 press="onDownloadSelectedFiles"
                             />
-                            <Text text="{appModel>fileType}" />
+                            <Text text="{appModel>documentId}" />
                             <Button
                                 icon="sap-icon://download"
                                 press="onDownloadSelectedFiles"
-                                enabled="{= ${appModel>/Mode} === 'Edit' }"
+                                visible="true"
                             />
                             <Button
                                 icon="sap-icon://delete"
                                 press="onDeleteSelectedFiles"
-                                enabled="{= ${appModel>/Mode} === 'Edit' }"
+                                visible="true"
                             />
                         </cells>
                     </ColumnListItem>

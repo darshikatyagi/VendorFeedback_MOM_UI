@@ -10,7 +10,10 @@
     xmlns:u="sap.ui.unified"
     displayBlock="true"
 >
-    <Page title="{i18n>title}" id="Home">
+    <Page
+        title="{i18n>title}"
+        id="Home"
+    >
         <content>
             <uxap:ObjectPageLayout
                 upperCaseAnchorBar="false"
@@ -127,8 +130,7 @@
                                                             />
                                                         </f:fields>
                                                     </f:FormElement>
-                                                    
-                                                    
+
                                                     <f:FormElement
                                                         label="Date Of Report"
                                                     >
@@ -183,7 +185,9 @@
                                             </Column>
                                         </columns>
                                         <items>
-                                            <ColumnListItem>
+                                            <ColumnListItem
+                                                selected="{appModel>Selected}"
+                                            >
                                                 <cells>
                                                     <Text
                                                         text="{appModel>Approvers}"
@@ -220,6 +224,7 @@
                                         />
                                         <DatePicker
                                             id="idContradctDatePicker"
+                                            value="{path: 'appModel>/MoM/meetingDate', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}"
                                         />
                                         <Label
                                             text="Plan Meeting"
