@@ -1,5 +1,5 @@
 {
-  "_version": "1.76.0",
+  "_version": "1.59.0",
   "sap.app": {
     "id": "com.kpo.momui.kpovendorfeedbackmomui",
     "type": "application",
@@ -144,5 +144,8 @@
   "sap.cloud": {
     "public": true,
     "service": "comkpomomuikpovendorfeedbackmomui"
-  }
+  },
+   "sap.platform.cf": {
+        "ui5VersionNumber":"1.134.1"
+      }
 }
