@@ -10,7 +10,7 @@
     xmlns:u="sap.ui.unified"
     displayBlock="true"
 >
-    <Page title="{i18n>title}">
+    <Page title="{i18n>title}" id="Home">
         <content>
             <uxap:ObjectPageLayout
                 upperCaseAnchorBar="false"

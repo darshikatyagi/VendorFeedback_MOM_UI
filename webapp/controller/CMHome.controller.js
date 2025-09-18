@@ -18,9 +18,8 @@ sap.ui.define([
     _onRouteMatched: function (oEvent) {
       debugger
       // let vcfNumber = "12345"
-      this.sVcfNumber = oEvent.getParameter("arguments").vcfNumber;
+      this.sVcfNumber = oEvent.getParameter("arguments").evaluationID;
       let oAppModel = this.getView().getModel("appModel");
-
       // Approvers init
       let Approvers = [
         { "Approvers": "Contract Engineer - Ivanov Ivan Ivanovich" },

@@ -95,18 +95,29 @@
         "viewPath": "com.kpo.momui.kpovendorfeedbackmomui.view"
       },
       "routes": [
+       {
+          "name": "RouteOverviewListPage",
+          "pattern": ":?query:",
+          "target": [
+            "TargetOverviewListPage"
+          ]
+        },
         {
           "name": "RouteMoMHome",
-         "pattern": ":Home:/:vcfNumber:",
+         "pattern": "/detail/:evaluationID:",
           "target": [
             "TargetMoMHome"
           ]
         }
       ],
       "targets": {
+            "TargetOverviewListPage": {
+          "id": "OverviewListPage",
+          "name": "ListPage"
+        },
         "TargetMoMHome": {
-          "viewId": "CMHome",
-          "viewName": "CMHome"
+          "id": "CMHome",
+          "name": "CMHome"
         }
       }
     },
@@ -116,5 +127,9 @@
       "id": "App",
       "async": true
     }
+  },
+   "sap.cloud": {
+    "public": true,
+    "service": "comkpomomuikpovendorfeedbackmomui"
   }
 }

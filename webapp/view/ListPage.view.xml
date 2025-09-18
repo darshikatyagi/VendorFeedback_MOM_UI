@@ -1,0 +1,80 @@
+
+<mvc:View
+controllerName="com.kpo.momui.kpovendorfeedbackmomui.controller.ListPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.f"
+    xmlns:sfb="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:core="sap.ui.core"
+    xmlns:m="sap.m"
+    busy="{appModel>/busy}"
+    busyIndicatorDelay="0"
+>
+    <DynamicPage
+        id="dynamicPage"
+        fitContent="true"
+    >
+        <header>
+            <DynamicPageHeader>
+                <sfb:SmartFilterBar
+                    id="MiqSF"
+                    entitySet="Vendor_feedback_contract_header"
+                    enableBasicSearch="true"
+                    basicSearchFieldName="prNumber"
+                    persistencyKey="MiqFilterPK"
+                />
+            </DynamicPageHeader>
+        </header>
+
+        <content>
+            <smartTable:SmartTable
+                id="MiqDocumentSM"
+                entitySet="Vendor_feedback_contract_header"
+                tableType="ResponsiveTable"
+                useVariantManagement="true"
+                initialise="onInitialise"
+                initiallyVisibleFields=""
+                useTablePersonalisation="true"
+                header="Clarification Meeting"
+                showRowCount="true"
+                ignoreFromPersonalisation=""
+                persistencyKey="SmartTableAnalytical_Explored"
+                enableAutoBinding="true"
+                demandPopin="true"
+                smartFilterId="MiqSF"
+                class="sapUiResponsiveContentPadding"
+                enableAutoColumnWidth="false"
+                enableCopy="false"
+            >
+                <smartTable:customToolbar>
+                    <m:Toolbar>
+                        <m:ToolbarSpacer />
+                        <m:Button
+                            type="Emphasized"
+                            press=".onCreateButtonPress"
+                            text="Create"
+                            tooltip="{i18n>showdetails}"
+                        />
+                    </m:Toolbar>
+                </smartTable:customToolbar>
+                <m:Table mode="SingleSelectLeft">
+                    <m:items>
+                        <m:ColumnListItem
+                            type="Navigation"
+                            press=".onTableRowPress"
+                        >
+                        </m:ColumnListItem>
+                    </m:items>
+                </m:Table>
+
+                <smartTable:layoutData>
+                    <m:FlexItemData
+                        growFactor="1"
+                        baseSize="0%"
+                    />
+                </smartTable:layoutData>
+            </smartTable:SmartTable>
+        </content>
+    </DynamicPage>
+</mvc:View>
