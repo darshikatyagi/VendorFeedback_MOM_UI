@@ -17,8 +17,8 @@ server:
           url: https://ui5.sap.com
         backend:
           - path: /v2/SM_VendorFeedbackContract_SRV/
-            # url: http://localhost:4004
-            destination: AR022_Vendor_Feedback  
+            url: http://localhost:4004
+            # destination: AR022_Vendor_Feedback  
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:
