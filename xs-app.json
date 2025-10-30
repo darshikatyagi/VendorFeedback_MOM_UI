@@ -3,8 +3,8 @@
   "authenticationMethod": "route",
   "routes": [
     {
-      "source": "^/v2/SM_VendorFeedbackContract_SRV//(.*)$",
-      "target": "/v2/SM_VendorFeedbackContract_SRV//$1",
+      "source": "^/v2/SM_VendorFeedbackContract_SRV/(.*)$",
+      "target": "/v2/SM_VendorFeedbackContract_SRV/$1",
       "destination": "AR022_Vendor_Feedback",
       "authenticationType": "xsuaa",
       "csrfProtection": false

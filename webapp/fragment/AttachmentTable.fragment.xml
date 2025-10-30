@@ -29,7 +29,7 @@
                     <Toolbar>
                         <ToolbarSpacer />
                         <u:FileUploader
-                            id="idAttachmentFileUploader"
+                            id="idAttachmentFileUploader_SSJ"
                             change="onAttachmentUpload"
                             icon="sap-icon://upload"
                             buttonOnly="true"
