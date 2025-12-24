@@ -1,0 +1,69 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        title="Approver Email"
+        contentWidth="100%"
+    >
+        <content>
+            <VBox>
+                <HBox
+                    alignItems="Center"
+                    class="sapUiTinyMarginBottom"
+                >
+                    
+                    <SearchField
+                        id="approverEmailSearchField"
+                        placeholder="Search by Email Address"
+                        search=".onApproverEmailSearch"
+                        showSearchButton="true"
+                        class="sapUiMediumMarginEnd"
+                        width="20%"
+                    >
+                        <layoutData>
+                            <FlexItemData growFactor="1" />
+                        </layoutData>
+                    </SearchField>
+                </HBox>
+
+                <Table
+                    id="idApproverList"
+                    mode="MultiSelect"
+                    items="{
+                        path: 'appModel>/Approvers'
+                    }"
+                >
+                    <columns>
+                        <Column width="12em">
+                            <Text text="Approvers" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem vAlign="Middle">
+                            <cells>
+                                <Text text="{appModel>E_mail}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Add"
+                type="Emphasized"
+                press=".onSelectApprover"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="Cancel"
+                press=".closeApproverDialog"
+            />
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition>

@@ -174,28 +174,74 @@
                                 titleUppercase="false"
                             >
                                 <uxap:blocks>
-                                    <Table
-                                        id="Table1"
-                                        items="{appModel>/Approvers}"
-                                        mode="MultiSelect"
-                                    >
-                                        <columns>
-                                            <Column>
-                                                <Text text="Approvers" />
-                                            </Column>
-                                        </columns>
-                                        <items>
-                                            <ColumnListItem
-                                                selected="{appModel>Selected}"
-                                            >
-                                                <cells>
-                                                    <Text
-                                                        text="{appModel>Approvers}"
+                                    <VBox>
+                                        <HBox>
+                                            <!-- Left side: Select Approvers -->
+                                            <VBox class="sapUiSmallMarginEnd">
+                                                <Label
+                                                    text="Select Approvers"
+                                                />
+                                                <Input
+                                                    width="20rem"
+                                                    id="approverInput"
+                                                    showValueHelp="true"
+                                                    valueHelpRequest=".onApproverF4"
+                                                    placeholder="Choose Approvers"
+                                                    editable="true"
+                                                />
+                                            </VBox>
+
+                                            <!-- Right side: Custom User -->
+                                            <VBox class="sapUiSmallMarginBegin">
+                                                <Label text="Custom User" />
+                                                <HBox>
+                                                    <Input
+                                                        width="20rem"
+                                                        id="customUserInput"
+                                                        placeholder="Enter email"
+                                                        editable="true"
                                                     />
-                                                </cells>
-                                            </ColumnListItem>
-                                        </items>
-                                    </Table>
+                                                    <Button
+                                                        text="Add"
+                                                        press=".onCustomF4"
+                                                        class="sapUiSmallMarginBegin"
+                                                    />
+                                                </HBox>
+                                            </VBox>
+                                        </HBox>
+
+                                        <!-- Show selected approvers table -->
+                                        <Table
+                                            id="selectedApproverTable"
+                                            items="{appModel>/SelectedApprovers}"
+                                        >
+                                            <columns>
+                                                <Column>
+                                                    <Text
+                                                        text="Approver Email"
+                                                    />
+                                                </Column>
+                                                <Column>
+                                                    <Text text="" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text
+                                                            text="{appModel>email}"
+                                                        />
+                                                        <Button
+                                                            icon="sap-icon://delete"
+                                                            press=".onDeleteApprover"
+                                                            tooltip="Remove"
+                                                            type="Transparent"
+                                                        />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </VBox>
                                 </uxap:blocks>
                             </uxap:ObjectPageSubSection>
 

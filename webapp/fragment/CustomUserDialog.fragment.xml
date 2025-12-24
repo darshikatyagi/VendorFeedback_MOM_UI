@@ -1,0 +1,71 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog
+        title="Add Custom Users"
+        id="customUserDialog"
+        contentWidth="30rem">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label text="Email" width="100%" />
+                    <Button 
+                        text="Add Row" 
+                        icon="sap-icon://add"
+                        press="onAddEmailRow"
+                        type="Transparent"
+                    />
+                </HBox>
+                
+                <Table
+                    id="emailTable"
+                    items="{tempModel>/emails}"
+                    mode="Delete"
+                    delete="onDeleteEmailRow">
+                    <columns>
+                        <Column width="90%">
+                            <Text text="Email Address" />
+                        </Column>
+                        <Column width="10%">
+                            <Text text="" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Input
+                                    value="{tempModel>email}"
+                                    placeholder="Enter email address"
+                                    type="Email"
+                                    change="onEmailChange"
+                                    liveChange="onEmailChange"
+                                />
+                                <Button
+                                    icon="sap-icon://delete"
+                                    press="onDeleteEmailRow"
+                                    type="Transparent"
+                                    tooltip="Delete Row"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button 
+                text="Cancel" 
+                press="onCancelCustomDialog"
+                type="Reject"
+            />
+        </beginButton>
+        <endButton>
+            <Button 
+                text="Add to Approvers" 
+                press="onAddToApprovers"
+                type="Accept"
+                enabled="{= ${tempModel>/validEmails} > 0 }"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

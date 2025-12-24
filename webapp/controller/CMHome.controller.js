@@ -17,29 +17,214 @@ sap.ui.define([
 
     _onRouteMatched: function (oEvent) {
       debugger;
+
       this.sVcfNumber = oEvent.getParameter("arguments").evaluationID;
+
       let oAppModel = this.getView().getModel("appModel");
 
-      // Master Approvers list
-      let aMasterApprovers = [
-        { Approvers: "Contract Engineer - Ivanov Ivan Ivanovich" },
-        { Approvers: "Expeditor  - Ivanov Ivan Ivanovich" },
-        { Approvers: "LC - Ivanov Ivan Ivanovich" },
-        { Approvers: "CDSR - Ivanov Ivan Ivanovich" },
-        { Approvers: "C&P - Ivanov Ivan Ivanovich" },
-        { Approvers: "VM - Ivanov Ivan Ivanovich" },
-        { Approvers: "Legal - Ivanov Ivan Ivanovich" },
-        { Approvers: "User Department - Ivanov Ivan Ivanovich " }
-      ];
-      oAppModel.setProperty("/Approvers", aMasterApprovers);
-      oAppModel.setProperty("/Attachments", []);
-      oAppModel.setProperty("/MoM", {});
+      // Initialize clean model states
+      oAppModel.setProperty("/SelectedApprovers", []); // F4 selected emails
+      oAppModel.setProperty("/Attachments", []);       // Files
+      oAppModel.setProperty("/MoM", {});               // Minutes of Meeting
 
       this._loadVendorFeedbackHeader(this.sVcfNumber);
     },
+    onCustomF4: function () {
+      var that = this;
+
+      if (!this.oCustomEmaillDialog) {
+        sap.ui.core.Fragment.load({
+          id: this.getView().getId(),
+          name: "com.kpo.momui.kpovendorfeedbackmomui.fragment.CustomUserDialog",
+          controller: this
+        }).then(function (oDialog) {
+          that.oCustomEmaillDialog = oDialog;
+          that.getView().addDependent(that.oCustomEmaillDialog);
+
+          // Initialize temporary model
+          that._initTempModel();
+
+          that.oCustomEmaillDialog.open();
+        });
+      } else {
+        // Reset model before opening
+        this._initTempModel();
+        this.oCustomEmaillDialog.open();
+      }
+    },
+
+    _initTempModel: function () {
+      // Create or reset temporary model
+      var oTempModel = new sap.ui.model.json.JSONModel({
+        emails: [{
+          email: "",
+          isValid: false
+        }],
+        validEmails: 0
+      });
+
+      // Set model to dialog if it exists
+      if (this.oCustomEmaillDialog) {
+        this.oCustomEmaillDialog.setModel(oTempModel, "tempModel");
+      }
+    },
+
+    onAddEmailRow: function (oEvent) {
+      var oDialog = this.oCustomEmaillDialog;
+      if (!oDialog) return;
+
+      var oTempModel = oDialog.getModel("tempModel");
+      var aEmails = oTempModel.getProperty("/emails") || [];
+
+      aEmails.push({
+        email: "",
+        isValid: false
+      });
+
+      oTempModel.setProperty("/emails", aEmails);
+      this._validateEmails();
+    },
+
+    onDeleteEmailRow: function (oEvent) {
+      var oButton = oEvent.getSource();
+      var oListItem = oButton.getParent().getParent();
+      var oContext = oListItem.getBindingContext("tempModel");
+
+      if (!oContext) return;
+
+      var oDialog = this.oCustomEmaillDialog;
+      var oTempModel = oDialog.getModel("tempModel");
+      var aEmails = oTempModel.getProperty("/emails");
+
+      var sPath = oContext.getPath();
+      var iIndex = parseInt(sPath.split("/")[2], 10);
+
+      if (!isNaN(iIndex) && iIndex >= 0 && iIndex < aEmails.length) {
+        aEmails.splice(iIndex, 1);
+
+        // Ensure at least one empty row remains
+        if (aEmails.length === 0) {
+          aEmails.push({
+            email: "",
+            isValid: false
+          });
+        }
+
+        oTempModel.setProperty("/emails", aEmails);
+        this._validateEmails();
+      }
+    },
+
+    onEmailChange: function (oEvent) {
+      this._validateEmails();
+    },
+
+    _validateEmails: function () {
+      var oDialog = this.oCustomEmaillDialog;
+      if (!oDialog) return;
+
+      var oTempModel = oDialog.getModel("tempModel");
+      var aEmails = oTempModel.getProperty("/emails") || [];
+      var iValidCount = 0;
+
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      for (var i = 0; i < aEmails.length; i++) {
+        var oEmail = aEmails[i];
+        var sEmail = oEmail.email ? oEmail.email.trim() : "";
+        oEmail.isValid = emailRegex.test(sEmail) && sEmail !== "";
+        if (oEmail.isValid) {
+          iValidCount++;
+        }
+      }
+
+      oTempModel.setProperty("/emails", aEmails);
+      oTempModel.setProperty("/validEmails", iValidCount);
+    },
+
+    onAddToApprovers: function (oEvent) {
+      var oDialog = this.oCustomEmaillDialog;
+      if (!oDialog) return;
+
+      var oTempModel = oDialog.getModel("tempModel");
+      var aEmails = oTempModel.getProperty("/emails") || [];
+      var oAppModel = this.getView().getModel("appModel");
+      var aSelectedApprovers = oAppModel.getProperty("/SelectedApprovers") || [];
+
+      var aValidEmails = [];
+
+      // Collect valid emails
+      for (var i = 0; i < aEmails.length; i++) {
+        var oEmail = aEmails[i];
+        if (oEmail.isValid && oEmail.email.trim() !== "") {
+          aValidEmails.push(oEmail.email.trim());
+        }
+      }
+
+      // Remove duplicates from valid emails (ES5 compatible)
+      var uniqueEmails = [];
+      for (var j = 0; j < aValidEmails.length; j++) {
+        var sEmail = aValidEmails[j];
+        if (uniqueEmails.indexOf(sEmail) === -1) {
+          uniqueEmails.push(sEmail);
+        }
+      }
+
+      // Add to approvers list (checking for duplicates)
+      for (var k = 0; k < uniqueEmails.length; k++) {
+        var sUniqueEmail = uniqueEmails[k];
+        var bExists = false;
+
+        for (var l = 0; l < aSelectedApprovers.length; l++) {
+          if (aSelectedApprovers[l].email === sUniqueEmail) {
+            bExists = true;
+            break;
+          }
+        }
+
+        if (!bExists) {
+          aSelectedApprovers.push({
+            email: sUniqueEmail,
+            type: "Custom"
+          });
+        }
+      }
+
+      oAppModel.setProperty("/SelectedApprovers", aSelectedApprovers);
+      oDialog.close();
+
+      // Reset temporary input
+      var oCustomInput = this.byId("customUserInput");
+      if (oCustomInput) {
+        oCustomInput.setValue("");
+      }
+    },
+
+    onCancelCustomDialog: function (oEvent) {
+      if (this.oCustomEmaillDialog) {
+        this.oCustomEmaillDialog.close();
+      }
+    },
+
+    onDeleteApprover: function (oEvent) {
+      var oContext = oEvent.getSource().getBindingContext("appModel");
+      if (!oContext) return;
+
+      var oAppModel = this.getView().getModel("appModel");
+      var aSelectedApprovers = oAppModel.getProperty("/SelectedApprovers") || [];
+
+      var sPath = oContext.getPath();
+      var iIndex = parseInt(sPath.split("/")[2], 10);
+
+      if (!isNaN(iIndex) && iIndex >= 0 && iIndex < aSelectedApprovers.length) {
+        aSelectedApprovers.splice(iIndex, 1);
+        oAppModel.setProperty("/SelectedApprovers", aSelectedApprovers);
+      }
+    },
 
     _loadVendorFeedbackHeader: function (vcfNumber) {
-      let oODataModel = this.getView().getModel(); // default OData model
+
+      let oODataModel = this.getView().getModel();
       let oAppModel = this.getView().getModel("appModel");
 
       let aFilters = [
@@ -51,80 +236,175 @@ sap.ui.define([
         urlParameters: {
           "$expand": "minutesofmeeting($expand=approvers,attachments)"
         },
+
         success: (oData) => {
-          if (oData?.results?.length > 0) {
-            let header = oData.results[0];
-            let mom = header.minutesofmeeting?.results?.[0] || {};
 
-            // ✅ Contract details
-            oAppModel.setProperty("/ContractDetails", {
-              contractorName: header.contractorName || "",
-              contractorNumber: header.contractorNumber || "",
-              contractNumber: header.contractNumber || "",
-              InitiationReason: header.InitiationReason || "",
-              contractName: header.contractName || "",
-              contractStart: header.contractStart || "",
-              contractEnd: header.contractEnd || "",
-              contractOwner: header.contractOwner || "",
-              dateOfReport: header.dateOfReport || "",
-              contractCloseOut: header.contractCloseOut || false,
-              status: header.status || ""
-            });
-
-            // ✅ VCF Number
-            oAppModel.setProperty("/VCFNumber", header.vcfNumber);
-
-            // ✅ Approvers pre-selection
-            let aMasterApprovers = [
-              { Approvers: "Contract Engineer - Ivanov Ivan Ivanovich" },
-              { Approvers: "Expeditor  - Ivanov Ivan Ivanovich" },
-              { Approvers: "LC - Ivanov Ivan Ivanovich" },
-              { Approvers: "CDSR - Ivanov Ivan Ivanovich" },
-              { Approvers: "C&P - Ivanov Ivan Ivanovich" },
-              { Approvers: "VM - Ivanov Ivan Ivanovich" },
-              { Approvers: "Legal - Ivanov Ivan Ivanovich" },
-              { Approvers: "User Department - Ivanov Ivan Ivanovich " }
-            ];
-
-            let selectedNames = (mom.approvers?.results || []).map(a => a.approverName);
-
-            aMasterApprovers = aMasterApprovers.map(a => ({
-              Approvers: a.Approvers,
-              Selected: selectedNames.includes(a.Approvers)
-            }));
-
-            oAppModel.setProperty("/Approvers", aMasterApprovers);
-
-            // ✅ Meeting date
-            oAppModel.setProperty("/MoM/meetingDate", mom.meetingDate ? new Date(mom.meetingDate) : null);
-
-            // ✅ Attachments
-            let attachments = mom.attachments?.results.map(a => ({
-              ...a,
-              fileType: a.documentId.includes('pdf') ? 'PDF' : 'Other'
-            }));
-            oAppModel.setProperty("/Attachments", attachments);
-
-
-
-          } else {
+          if (!oData?.results?.length) {
             MessageBox.warning("No Vendor Feedback Header found for VCF Number: " + vcfNumber);
+            return;
           }
+
+          let header = oData.results[0];
+          let mom = header.minutesofmeeting?.results?.[0] || {};
+
+          // ===== CONTRACT DETAILS =====
+          oAppModel.setProperty("/ContractDetails", {
+            contractorName: header.contractorName || "",
+            contractorNumber: header.contractorNumber || "",
+            contractNumber: header.contractNumber || "",
+            InitiationReason: header.InitiationReason || "",
+            contractName: header.contractName || "",
+            contractStart: header.contractStart || "",
+            contractEnd: header.contractEnd || "",
+            contractOwner: header.contractOwner || "",
+            dateOfReport: header.dateOfReport || "",
+            contractCloseOut: header.contractCloseOut || false,
+            status: header.status || ""
+          });
+
+          // Store VCF
+          oAppModel.setProperty("/VCFNumber", header.vcfNumber);
+
+
+          // ===== LOAD APPROVERS FROM DB (EMAIL LIST) =====
+          let aApprovers = (mom.approvers?.results || []).map(a => ({
+            email: a.approverName
+          }));
+
+          // Save to model
+          oAppModel.setProperty("/SelectedApprovers", aApprovers);
+
+          // Show in input field
+          this.getView().byId("approverInput").setValue(
+            aApprovers.map(a => a.email).join(", ")
+          );
+
+
+          // ===== MEETING DATE =====
+          oAppModel.setProperty("/MoM/meetingDate", mom.meetingDate ? new Date(mom.meetingDate) : null);
+
+
+          // ===== ATTACHMENTS =====
+          let attachments = (mom.attachments?.results || []).map(a => ({
+            ...a,
+            fileType: a.documentId.includes('pdf') ? 'PDF' : 'Other'
+          }));
+
+          oAppModel.setProperty("/Attachments", attachments);
+
         },
+
         error: (oError) => {
           console.error("Error reading Vendor Feedback Header", oError);
           MessageBox.error("Failed to load Vendor Feedback Header.");
         }
       });
     },
+    onApproverF4: function () {
+      if (!this.oApproverEmailDialog) {
+        Fragment.load({
+          id: this.getView().getId(),
+          name: "com.kpo.momui.kpovendorfeedbackmomui.fragment.ApproverEmail",
+          controller: this
+        }).then(oDialog => {
+          this.oApproverEmailDialog = oDialog;
+          this.getView().addDependent(this.oApproverEmailDialog);
+
+          // ⬅️ Fetch emails first
+          this._loadApproverEmails().then(() => {
+            this.oApproverEmailDialog.open();
+          });
+        });
+      } else {
+        this._loadApproverEmails().then(() => {
+          this.oApproverEmailDialog.open();
+        });
+      }
+    },
+    closeApproverDialog: function () {
+      this.oApproverEmailDialog.close();
+    },
+
+    _loadApproverEmails: function () {
+      const oModel = this.getOwnerComponent().getModel(); // OData V2 model
+      const oAppModel = this.getView().getModel("appModel");
+      const sHdr = this.sVcfNumber;   // ensure header ID exists
+
+      return new Promise((resolve, reject) => {
+
+        oModel.callFunction("/getApproverEmails", {
+          method: "GET",
+          urlParameters: { hdr: sHdr },
+
+          success: (oData) => {
+            try {
+              const emails = oData.results.map(e => ({
+                E_mail: e.email
+              }));
+
+              // Set list in app model
+              oAppModel.setProperty("/Approvers", emails);
+              resolve();
+            } catch (err) {
+              MessageBox.error("Failed to process email list");
+              reject(err);
+            }
+          },
+
+          error: (err) => {
+            MessageBox.error("Failed to load approver emails from backend");
+            reject(err);
+          }
+        });
+
+      });
+    },
+    onSelectApprover: function () {
+      const oView = this.getView();
+      const oAppModel = oView.getModel("appModel");
+
+      // F4 Dialog Table
+      const oTable = sap.ui.getCore().byId(oView.getId() + "--idApproverList");
+
+      // Selected Contexts from dialog
+      const aContexts = oTable.getSelectedContexts();
+
+      if (!aContexts.length) {
+        MessageToast.show("Please select at least one approver.");
+        return;
+      }
+
+      // Extract selected emails
+      const aSelected = aContexts.map(ctx => {
+        return {
+          email: ctx.getObject().E_mail
+        };
+      });
+
+      // Save only selected approvers to main table (selectedApproverTable)
+      oAppModel.setProperty("/SelectedApprovers", aSelected);
+
+      // Show in input as comma-separated string
+      oView.byId("approverInput").setValue(
+        aSelected.map(a => a.email).join(", ")
+      );
+
+      // Close dialog
+      this.oApproverEmailDialog.close();
+
+      // 🎯 IMPORTANT: Clear selection inside F4 so next time nothing looks selected
+      oTable.removeSelections(true);
+    },
+
+
 
 
 
     onSubmit: function () {
+      debugger;
       let oView = this.getView();
       let oAppModel = oView.getModel("appModel");
-      let oODataModel = this.getView().getModel(); // OData model
-      let oTable = oView.byId("Table1");
+      let oODataModel = this.getView().getModel();
       let aAttachments = oAppModel.getProperty("/Attachments") || [];
 
       const oDate = oView.byId("idContradctDatePicker").getDateValue();
@@ -133,51 +413,59 @@ sap.ui.define([
         return;
       }
 
-      let aSelectedItems = oTable.getSelectedItems();
-      if (!aSelectedItems.length) {
+      // 🔥 Get Approvers selected from F4
+      let aSelectedApprovers = oAppModel.getProperty("/SelectedApprovers") || [];
+
+      if (!aSelectedApprovers.length) {
         MessageToast.show("Please select at least one approver.");
         return;
       }
 
-      // Prepare approvers
-      let aApprovers = aSelectedItems.map(oItem => ({
-        approverName: oItem.getBindingContext("appModel").getObject().Approvers
+      // 🔥 Prepare approvers for backend
+      let aApprovers = aSelectedApprovers.map(o => ({
+        approverName: o.email
       }));
 
-      // Prepare attachments (metadata only)
+      // Prepare attachment payload
       let aPayloadAttachments = aAttachments.map(oAttachment => ({
+        vcfParentKey: this.sVcfNumber,
+        momparent_ID: null,
         sectionID: "",
-        contractId: "",
-        documentId: oAttachment.fileType,
-        documentName: oAttachment.fileName,
+        contractId: this.sVcfNumber + "-MOM",
+        documentId: oAttachment.documentId,
+        documentName: oAttachment.documentName,
         version: "",
         folder: "",
         docStatus: "",
-        content: "" // content only goes to OpenText, DB remains empty
+        operation: "",
+        content: ""
       }));
 
-      // Payload for MoM entry
       let oPayload = {
         meetingDate: oDate,
         approvers: aApprovers,
         attachments: aPayloadAttachments
       };
 
-      // ✅ Save MoM entry associated with Vendor Header
       let sPath = `/Vendor_feedback_contract_header('${this.sVcfNumber}')/minutesofmeeting`;
 
       oODataModel.create(sPath, oPayload, {
         success: (oData) => {
-          MessageToast.show("MoM details saved successfully!");
-
-          // Save documents in OpenText
           if (aAttachments.length > 0) {
-            this._CreateDocuments(aAttachments);
+            this._CreateDocuments(aAttachments)
+              .then(() => {
+                MessageToast.show("MoM details saved successfully!");
+                this.sendMoMEmail();
+              })
+              .catch(() => {
+                MessageBox.error("MoM saved, but document upload failed.");
+              });
+          } else {
+            MessageToast.show("MoM details saved successfully!");
+            this.sendMoMEmail();
           }
-
-          // Trigger email
-          this.sendMoMEmail();
         },
+
         error: (oError) => {
           MessageBox.error("Error saving MoM details");
           console.error("MoM Create Error:", oError);
@@ -187,27 +475,31 @@ sap.ui.define([
 
 
 
+
     _CreateDocuments: function (aAttachments) {
-      debugger
+      debugger;
+
       if (!aAttachments || aAttachments.length === 0) {
-        return;
+        return Promise.resolve();
       }
 
-
       let oDataModel = this.getView().getModel();
-      let that = this;
 
       let aPromises = aAttachments.map(oAttachment => {
-        let fileName = oAttachment.fileName;
-        let fileExtension = "";
+        let fileName = oAttachment.documentName;
+        let fileType = oAttachment.documentId;
 
-        // Extract file extension if present
-        if (fileName.lastIndexOf(".") !== -1) {
+        if (!fileName) {
+          console.error("Invalid attachment:", oAttachment);
+          return Promise.resolve();
+        }
+
+        let fileExtension = "";
+        if (fileName.includes(".")) {
           fileExtension = fileName.substring(fileName.lastIndexOf("."));
           fileName = fileName.substring(0, fileName.lastIndexOf("."));
         }
 
-        // Limit the file name to ensure total length (including extension) does not exceed 20 characters
         let maxNameLength = 20 - fileExtension.length;
         let truncatedFileName = fileName.substring(0, maxNameLength) + fileExtension;
         let sContractId = this.sVcfNumber + "-MOM";
@@ -215,32 +507,23 @@ sap.ui.define([
         let oData = {
           operation: "W",
           folder: "",
-          documentId: oAttachment.fileType,
+          documentId: fileType,
           documentName: truncatedFileName,
           contractId: sContractId,
           content: oAttachment.content
         };
 
-        return new Promise(function (resolve, reject) {
+        return new Promise((resolve, reject) => {
           oDataModel.create("/OpenTextDocumentSet", oData, {
-            success: function (oData) {
-              resolve(oData);
-            },
-            error: function (oError) {
-              MessageBox.error("Error while submitting documents");
-              reject(oError);
-            }
+            success: resolve,
+            error: reject
           });
         });
       });
 
-      // Handle all attachment creation calls asynchronously
-      Promise.all(aPromises)
-        .then(() => {
-        })
-        .catch(() => {
-        });
+      return Promise.all(aPromises);
     },
+
 
 
 
