@@ -21,11 +21,11 @@
                 enableLazyLoading="true"
             >
                 <uxap:sections>
-                    <!-- Header Section -->
                     <uxap:ObjectPageSection>
                         <uxap:subSections>
+                            <!-- Header Section -->
                             <uxap:ObjectPageSubSection
-                                title="Header Details"
+                                title="{i18n>headerDetails}"
                                 titleUppercase="false"
                             >
                                 <uxap:blocks>
@@ -50,12 +50,12 @@
                                                 singleContainerFullSize="false"
                                             />
                                         </f:layout>
+
                                         <f:formContainers>
-                                            <!-- First Container: first 5 fields -->
                                             <f:FormContainer>
                                                 <f:formElements>
                                                     <f:FormElement
-                                                        label="VCF Number"
+                                                        label="{i18n>vcfNumber}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -64,8 +64,9 @@
                                                             />
                                                         </f:fields>
                                                     </f:FormElement>
+
                                                     <f:FormElement
-                                                        label="Contractor Name"
+                                                        label="{i18n>contractorName}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -74,8 +75,9 @@
                                                             />
                                                         </f:fields>
                                                     </f:FormElement>
+
                                                     <f:FormElement
-                                                        label="Contractor Number"
+                                                        label="{i18n>contractorNumber}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -84,8 +86,9 @@
                                                             />
                                                         </f:fields>
                                                     </f:FormElement>
+
                                                     <f:FormElement
-                                                        label="Contract Number"
+                                                        label="{i18n>contractNumber}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -94,8 +97,9 @@
                                                             />
                                                         </f:fields>
                                                     </f:FormElement>
+
                                                     <f:FormElement
-                                                        label="Initiation Reason"
+                                                        label="{i18n>initiationReason}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -107,11 +111,10 @@
                                                 </f:formElements>
                                             </f:FormContainer>
 
-                                            <!-- Second Container: remaining fields -->
                                             <f:FormContainer>
                                                 <f:formElements>
                                                     <f:FormElement
-                                                        label="Contract Name"
+                                                        label="{i18n>contractName}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -120,8 +123,9 @@
                                                             />
                                                         </f:fields>
                                                     </f:FormElement>
+
                                                     <f:FormElement
-                                                        label="Contract Duration"
+                                                        label="{i18n>contractDuration}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -132,7 +136,7 @@
                                                     </f:FormElement>
 
                                                     <f:FormElement
-                                                        label="Date Of Report"
+                                                        label="{i18n>dateOfReport}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -141,8 +145,9 @@
                                                             />
                                                         </f:fields>
                                                     </f:FormElement>
+
                                                     <f:FormElement
-                                                        label="Contract Close Out"
+                                                        label="{i18n>contractCloseOut}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -151,8 +156,9 @@
                                                             />
                                                         </f:fields>
                                                     </f:FormElement>
+
                                                     <f:FormElement
-                                                        label="Status"
+                                                        label="{i18n>status}"
                                                     >
                                                         <f:fields>
                                                             <Input
@@ -168,41 +174,39 @@
                                 </uxap:blocks>
                             </uxap:ObjectPageSubSection>
 
-                            <!-- Approvers Table Section -->
+                            <!-- Approvers -->
                             <uxap:ObjectPageSubSection
-                                title="Approvers"
+                                title="{i18n>approvers}"
                                 titleUppercase="false"
                             >
                                 <uxap:blocks>
                                     <VBox>
                                         <HBox>
-                                            <!-- Left side: Select Approvers -->
                                             <VBox class="sapUiSmallMarginEnd">
                                                 <Label
-                                                    text="Select Approvers"
+                                                    text="{i18n>selectApprovers}"
                                                 />
                                                 <Input
                                                     width="20rem"
                                                     id="approverInput"
                                                     showValueHelp="true"
                                                     valueHelpRequest=".onApproverF4"
-                                                    placeholder="Choose Approvers"
-                                                    editable="true"
+                                                    placeholder="{i18n>chooseApprovers}"
                                                 />
                                             </VBox>
 
-                                            <!-- Right side: Custom User -->
                                             <VBox class="sapUiSmallMarginBegin">
-                                                <Label text="Custom User" />
+                                                <Label
+                                                    text="{i18n>customUser}"
+                                                />
                                                 <HBox>
                                                     <Input
                                                         width="20rem"
                                                         id="customUserInput"
-                                                        placeholder="Enter email"
-                                                        editable="true"
+                                                        placeholder="{i18n>enterEmail}"
                                                     />
                                                     <Button
-                                                        text="Add"
+                                                        text="{i18n>add}"
                                                         press=".onCustomF4"
                                                         class="sapUiSmallMarginBegin"
                                                     />
@@ -210,7 +214,6 @@
                                             </VBox>
                                         </HBox>
 
-                                        <!-- Show selected approvers table -->
                                         <Table
                                             id="selectedApproverTable"
                                             items="{appModel>/SelectedApprovers}"
@@ -218,12 +221,10 @@
                                             <columns>
                                                 <Column>
                                                     <Text
-                                                        text="Approver Email"
+                                                        text="{i18n>approverEmail}"
                                                     />
                                                 </Column>
-                                                <Column>
-                                                    <Text text="" />
-                                                </Column>
+                                                <Column />
                                             </columns>
                                             <items>
                                                 <ColumnListItem>
@@ -234,7 +235,7 @@
                                                         <Button
                                                             icon="sap-icon://delete"
                                                             press=".onDeleteApprover"
-                                                            tooltip="Remove"
+                                                            tooltip="{i18n>remove}"
                                                             type="Transparent"
                                                         />
                                                     </cells>
@@ -245,39 +246,22 @@
                                 </uxap:blocks>
                             </uxap:ObjectPageSubSection>
 
-                            <!-- Meeting Section -->
+                            <!-- Minutes of Meeting -->
                             <uxap:ObjectPageSubSection
-                                title="Minutes of Meeting"
+                                title="{i18n>mom}"
                                 titleUppercase="false"
                             >
                                 <uxap:blocks>
-                                    <f:SimpleForm
-                                        id="supplierdForm1"
-                                        layout="ResponsiveGridLayout"
-                                        labelSpanXL="3"
-                                        labelSpanL="3"
-                                        labelSpanM="3"
-                                        labelSpanS="12"
-                                        adjustLabelSpan="false"
-                                        emptySpanXL="3"
-                                        emptySpanL="3"
-                                        emptySpanM="3"
-                                        emptySpanS="12"
-                                    >
+                                    <f:SimpleForm layout="ResponsiveGridLayout">
                                         <Label
-                                            text="Select Meeting Date and time:"
-                                            class="sapUiTinyMarginTop"
+                                            text="{i18n>selectMeetingDateTime}"
                                         />
                                         <DatePicker
-                                            id="idContradctDatePicker"
-                                            value="{path: 'appModel>/MoM/meetingDate', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}"
+                                            value="{path:'appModel>/MoM/meetingDate', type:'sap.ui.model.type.Date', formatOptions:{style:'medium'}}"
                                         />
-                                        <Label
-                                            text="Plan Meeting"
-                                            class="sapUiTinyMarginTop"
-                                        />
+                                        <Label text="{i18n>planMeeting}" />
                                         <Button
-                                            text="Upload MoM"
+                                            text="{i18n>uploadMom}"
                                             press="onUploadMom"
                                         />
                                     </f:SimpleForm>
@@ -289,20 +273,18 @@
             </uxap:ObjectPageLayout>
         </content>
 
-        <!-- Footer buttons -->
         <footer>
-            <Bar id="badr">
-                <contentLeft />
+            <Bar>
                 <contentRight>
                     <Button
-                        text="Submit"
+                        text="{i18n>submit}"
                         press="onSubmit"
                         type="Emphasized"
                     />
                     <Button
-                        text="Cancel"
-                        type="Reject"
+                        text="{i18n>cancel}"
                         press="onCancel"
+                        type="Reject"
                     />
                 </contentRight>
             </Bar>

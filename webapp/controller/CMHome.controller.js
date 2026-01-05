@@ -22,10 +22,10 @@ sap.ui.define([
 
       let oAppModel = this.getView().getModel("appModel");
 
-      // Initialize clean model states
-      oAppModel.setProperty("/SelectedApprovers", []); // F4 selected emails
-      oAppModel.setProperty("/Attachments", []);       // Files
-      oAppModel.setProperty("/MoM", {});               // Minutes of Meeting
+
+      oAppModel.setProperty("/SelectedApprovers", []);
+      oAppModel.setProperty("/Attachments", []);
+      oAppModel.setProperty("/MoM", {});
 
       this._loadVendorFeedbackHeader(this.sVcfNumber);
     },
@@ -41,20 +41,20 @@ sap.ui.define([
           that.oCustomEmaillDialog = oDialog;
           that.getView().addDependent(that.oCustomEmaillDialog);
 
-          // Initialize temporary model
+
           that._initTempModel();
 
           that.oCustomEmaillDialog.open();
         });
       } else {
-        // Reset model before opening
+
         this._initTempModel();
         this.oCustomEmaillDialog.open();
       }
     },
 
     _initTempModel: function () {
-      // Create or reset temporary model
+
       var oTempModel = new sap.ui.model.json.JSONModel({
         emails: [{
           email: "",
@@ -63,7 +63,7 @@ sap.ui.define([
         validEmails: 0
       });
 
-      // Set model to dialog if it exists
+
       if (this.oCustomEmaillDialog) {
         this.oCustomEmaillDialog.setModel(oTempModel, "tempModel");
       }
@@ -102,7 +102,7 @@ sap.ui.define([
       if (!isNaN(iIndex) && iIndex >= 0 && iIndex < aEmails.length) {
         aEmails.splice(iIndex, 1);
 
-        // Ensure at least one empty row remains
+
         if (aEmails.length === 0) {
           aEmails.push({
             email: "",
@@ -153,7 +153,7 @@ sap.ui.define([
 
       var aValidEmails = [];
 
-      // Collect valid emails
+
       for (var i = 0; i < aEmails.length; i++) {
         var oEmail = aEmails[i];
         if (oEmail.isValid && oEmail.email.trim() !== "") {
@@ -161,7 +161,7 @@ sap.ui.define([
         }
       }
 
-      // Remove duplicates from valid emails (ES5 compatible)
+
       var uniqueEmails = [];
       for (var j = 0; j < aValidEmails.length; j++) {
         var sEmail = aValidEmails[j];
@@ -170,7 +170,7 @@ sap.ui.define([
         }
       }
 
-      // Add to approvers list (checking for duplicates)
+
       for (var k = 0; k < uniqueEmails.length; k++) {
         var sUniqueEmail = uniqueEmails[k];
         var bExists = false;
@@ -193,7 +193,7 @@ sap.ui.define([
       oAppModel.setProperty("/SelectedApprovers", aSelectedApprovers);
       oDialog.close();
 
-      // Reset temporary input
+
       var oCustomInput = this.byId("customUserInput");
       if (oCustomInput) {
         oCustomInput.setValue("");
@@ -247,7 +247,7 @@ sap.ui.define([
           let header = oData.results[0];
           let mom = header.minutesofmeeting?.results?.[0] || {};
 
-          // ===== CONTRACT DETAILS =====
+
           oAppModel.setProperty("/ContractDetails", {
             contractorName: header.contractorName || "",
             contractorNumber: header.contractorNumber || "",
@@ -262,29 +262,25 @@ sap.ui.define([
             status: header.status || ""
           });
 
-          // Store VCF
           oAppModel.setProperty("/VCFNumber", header.vcfNumber);
 
 
-          // ===== LOAD APPROVERS FROM DB (EMAIL LIST) =====
           let aApprovers = (mom.approvers?.results || []).map(a => ({
             email: a.approverName
           }));
 
-          // Save to model
+
           oAppModel.setProperty("/SelectedApprovers", aApprovers);
 
-          // Show in input field
+
           this.getView().byId("approverInput").setValue(
             aApprovers.map(a => a.email).join(", ")
           );
 
 
-          // ===== MEETING DATE =====
+
           oAppModel.setProperty("/MoM/meetingDate", mom.meetingDate ? new Date(mom.meetingDate) : null);
 
-
-          // ===== ATTACHMENTS =====
           let attachments = (mom.attachments?.results || []).map(a => ({
             ...a,
             fileType: a.documentId.includes('pdf') ? 'PDF' : 'Other'
@@ -310,7 +306,7 @@ sap.ui.define([
           this.oApproverEmailDialog = oDialog;
           this.getView().addDependent(this.oApproverEmailDialog);
 
-          // ⬅️ Fetch emails first
+
           this._loadApproverEmails().then(() => {
             this.oApproverEmailDialog.open();
           });
@@ -326,9 +322,9 @@ sap.ui.define([
     },
 
     _loadApproverEmails: function () {
-      const oModel = this.getOwnerComponent().getModel(); // OData V2 model
+      const oModel = this.getOwnerComponent().getModel();
       const oAppModel = this.getView().getModel("appModel");
-      const sHdr = this.sVcfNumber;   // ensure header ID exists
+      const sHdr = this.sVcfNumber;
 
       return new Promise((resolve, reject) => {
 
@@ -342,7 +338,7 @@ sap.ui.define([
                 E_mail: e.email
               }));
 
-              // Set list in app model
+
               oAppModel.setProperty("/Approvers", emails);
               resolve();
             } catch (err) {
@@ -363,10 +359,10 @@ sap.ui.define([
       const oView = this.getView();
       const oAppModel = oView.getModel("appModel");
 
-      // F4 Dialog Table
+
       const oTable = sap.ui.getCore().byId(oView.getId() + "--idApproverList");
 
-      // Selected Contexts from dialog
+
       const aContexts = oTable.getSelectedContexts();
 
       if (!aContexts.length) {
@@ -374,25 +370,24 @@ sap.ui.define([
         return;
       }
 
-      // Extract selected emails
+
       const aSelected = aContexts.map(ctx => {
         return {
           email: ctx.getObject().E_mail
         };
       });
 
-      // Save only selected approvers to main table (selectedApproverTable)
+
       oAppModel.setProperty("/SelectedApprovers", aSelected);
 
-      // Show in input as comma-separated string
+
       oView.byId("approverInput").setValue(
         aSelected.map(a => a.email).join(", ")
       );
 
-      // Close dialog
+
       this.oApproverEmailDialog.close();
 
-      // 🎯 IMPORTANT: Clear selection inside F4 so next time nothing looks selected
       oTable.removeSelections(true);
     },
 
@@ -413,7 +408,7 @@ sap.ui.define([
         return;
       }
 
-      // 🔥 Get Approvers selected from F4
+
       let aSelectedApprovers = oAppModel.getProperty("/SelectedApprovers") || [];
 
       if (!aSelectedApprovers.length) {
@@ -421,12 +416,12 @@ sap.ui.define([
         return;
       }
 
-      // 🔥 Prepare approvers for backend
+
       let aApprovers = aSelectedApprovers.map(o => ({
         approverName: o.email
       }));
 
-      // Prepare attachment payload
+
       let aPayloadAttachments = aAttachments.map(oAttachment => ({
         vcfParentKey: this.sVcfNumber,
         momparent_ID: null,
@@ -455,14 +450,14 @@ sap.ui.define([
             this._CreateDocuments(aAttachments)
               .then(() => {
                 MessageToast.show("MoM details saved successfully!");
-                this.sendMoMEmail();
+
               })
               .catch(() => {
                 MessageBox.error("MoM saved, but document upload failed.");
               });
           } else {
             MessageToast.show("MoM details saved successfully!");
-            this.sendMoMEmail();
+
           }
         },
 
@@ -525,26 +520,6 @@ sap.ui.define([
     },
 
 
-
-
-    sendMoMEmail: function () {
-      let oODataModel = this.getView().getModel();
-      let oEmailPayload = {
-        to: "shobhittyagimit@gmail.com, pratham.kumar3008@gmail.com",
-        subject: "New MOM",
-        templetType: "MoMEmail"
-      };
-      oODataModel.callFunction("/sendFeedbackEmail", {
-        method: "POST",
-        urlParameters: oEmailPayload,
-        success: () => MessageToast.show("Email sent successfully!"),
-        error: (err) => {
-          MessageBox.error("Error sending email");
-          console.error("sendFeedbackEmail Error:", err);
-        }
-      });
-    },
-
     onAttachmentUpload: function (oEvent) {
       let oFiles = oEvent.getParameter("files");
       if (!oFiles || oFiles.length === 0) return;
@@ -572,13 +547,13 @@ sap.ui.define([
       let oData = oModel.getProperty("/MoM") || {};
       oData.readAttachments = oData.readAttachments || [];
 
-      let sVcfNumber = this.sVcfNumber; // RouteMatched se set kiya tha
+      let sVcfNumber = this.sVcfNumber;
 
       let oFileData = oEvent.getSource().getBindingContext("appModel").getObject();
 
-      // 🔽 Fix: documentName ko fileName treat karo
+
       let sFileName = oFileData.documentName;
-      let sMimeType = oFileData.documentId; // MIME type (example: application/pdf, application/vnd.ms-excel)
+      let sMimeType = oFileData.documentId;
 
       if (!oFileData || !sFileName) {
         MessageBox.error("File data not found.");
@@ -587,7 +562,7 @@ sap.ui.define([
 
       this.getView().setBusy(true);
 
-      // 🔽 OpenText se document read karo
+
       await this._readMoMDocument(sVcfNumber, [oFileData]);
 
       if (!oData.readAttachments[0]?.content) {
@@ -596,7 +571,7 @@ sap.ui.define([
         return;
       }
 
-      // Base64 → Blob convert
+
       let sBase64Content = oData.readAttachments[0].content;
       let byteCharacters = atob(sBase64Content);
       let byteNumbers = new Array(byteCharacters.length);
@@ -608,7 +583,7 @@ sap.ui.define([
       let byteArray = new Uint8Array(byteNumbers);
       let blob = new Blob([byteArray], { type: sMimeType });
 
-      // Browser download trigger
+
       let oLink = document.createElement("a");
       oLink.href = URL.createObjectURL(blob);
       oLink.download = sFileName;
@@ -631,15 +606,15 @@ sap.ui.define([
 
       let aPromises = aAttachments.map(oAttachment => {
         return new Promise((resolve, reject) => {
-          // Restore original fileName
+
           let sOriginalFileName = oAttachment.documentName;
 
-          // Prepare payload for OpenText read
+
           let oData = {
-            operation: "R",                   // Read mode
-            documentId: oAttachment.docID,    // 🔽 Backend unique docID (GUID)
+            operation: "R",
+            documentId: oAttachment.docID,
             documentName: oAttachment.documentName,
-            contractId: sVcfNumber + "-MOM",  // MOM contract reference
+            contractId: sVcfNumber + "-MOM",
             version: oAttachment.version || "",
             content: "",
             folder: this.openTextFolderId
@@ -676,7 +651,7 @@ sap.ui.define([
       let oMoM = oModel.getProperty("/MoM") || {};
       oMoM.readAttachments = oMoM.readAttachments || [];
 
-      let sVcfNumber = this.sVcfNumber; // RouteMatched se set hua tha
+      let sVcfNumber = this.sVcfNumber;
       let oFileData = oEvent.getSource().getBindingContext("appModel").getObject();
 
       if (!oFileData || !oFileData.docID) {
@@ -684,7 +659,7 @@ sap.ui.define([
         return;
       }
 
-      // Confirm before deleting
+
       MessageBox.confirm("Are you sure you want to delete this file?", {
         actions: [MessageBox.Action.YES, MessageBox.Action.NO],
         onClose: async function (sAction) {
@@ -702,10 +677,10 @@ sap.ui.define([
           }];
 
           try {
-            // Step 1: Delete from DB
+
             await this._deleteMoMAttachmentsFromDB(aAttachmentsToDelete);
 
-            // Step 2: Delete from OpenText
+
             await this._deleteMoMAttachmentsFromOpenText(aAttachmentsToDelete, sVcfNumber);
 
             let aUpdatedAttachments = oMoM.readAttachments.filter(item => item.docID !== oFileData.docID);
